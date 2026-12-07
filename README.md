@@ -1,36 +1,39 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# BHT CNPM Frontend (Reconstructed with Next.js + API-Ready Mock Layer)
 
-## Getting Started
+Dự án Next.js (App Router + TypeScript + Tailwind CSS) tái dựng giao diện và luồng hoạt động của `bhtcnpm.com` với dữ liệu mock tách lớp sạch sẽ, sẵn sàng kết nối Backend API thật.
 
-First, run the development server:
+## Cấu trúc chính
+
+- `src/types/` — Định nghĩa TypeScript contracts (`common.ts`, `home.ts`, `about.ts`, `document.ts`)
+- `src/lib/api/` — Cấu hình (`config.ts`), danh sách endpoints (`endpoints.ts`), và `apiClient` (`client.ts`) hỗ trợ timeout, query params và chuẩn hóa `ApiResponse<T>`
+- `src/services/` — Lớp service (`homeService.ts`, `aboutService.ts`, `documentService.ts`) tự động chuyển giữa Mock và API thật theo `NEXT_PUBLIC_USE_MOCK`
+- `src/mocks/` — Dữ liệu mock (`site.ts`, `home.ts`, `about.ts`, `documents.ts`)
+- `src/app/api/` — Next.js Route Handlers (`/api/site`, `/api/home`, `/api/about`, `/api/documents`, `/api/documents/search`) mô phỏng đúng hợp đồng REST API
+
+## Chuyển từ Mock sang Backend API thật
+
+1. Cập nhật `.env.local`:
+   ```env
+   NEXT_PUBLIC_USE_MOCK=false
+   NEXT_PUBLIC_API_BASE_URL=https://api.your-domain.com/api
+   ```
+2. Đảm bảo backend trả JSON theo cấu trúc `ApiResponse<T>`:
+   ```json
+   {
+     "success": true,
+     "data": { ... }
+   }
+   ```
+   Các endpoint mặc định khai báo trong `src/lib/api/endpoints.ts`:
+   - `GET /site`
+   - `GET /home`
+   - `GET /about`
+   - `GET /documents?path=<slug1/slug2>`
+   - `GET /documents/search?q=<keyword>`
+
+## Chạy dự án
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+bun install
+bun run dev
 ```
-
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
-
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
-
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
